@@ -1,114 +1,48 @@
+# 二分搜尋教學｜把每一次猜測畫在數線上
 
-# 🎮 猜數字小遊戲 (Guess Number Game)
->Guess Number Game — Pretty UI (React + Vite + Tailwind)
+如果目標在 1 到 100 之間，猜 50 得到「太小」的提示，下一次還需要考慮 50 嗎？這個互動教材讓學生逐步移動左右界，觀察每次比較排除了哪些數字。
 
-[![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5-purple?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-38b2ac?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/and910805/guess-number-game/actions)
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub%20Pages-222222?logo=githubpages&logoColor=white)](https://and910805.github.io/guess-number-game/)
+[閱讀二分搜尋實作](src/components/BinarySearchDemo.tsx) · [另一份猜數字遊戲](https://github.com/and910805/guess-number-game)
 
-一個用 **React + Vite + TailwindCSS** 製作的互動小遊戲，透過 **亂猜 vs. 二分法** 的對比，讓學生直覺理解「為什麼二分搜尋更快」。
+## 課堂示例
 
-兩種方法對比：**亂猜** vs **二分法**。包含動畫化數線，展示範圍如何一步步縮小。
+假設答案是 73。每次取中點，遇到小數就向下取整。
 
+| 候選範圍 | 猜測 | 提示 | 下一輪候選範圍 |
+| --- | ---: | --- | --- |
+| 1–100 | 50 | 太小 | 51–100 |
+| 51–100 | 75 | 太大 | 51–74 |
+| 51–74 | 62 | 太小 | 63–74 |
+| 63–74 | 68 | 太小 | 69–74 |
+| 69–74 | 71 | 太小 | 72–74 |
+| 72–74 | 73 | 命中 | 結束 |
 
+遊戲會隨機出題，表格用固定答案示範推理方式。選擇手動前進，請學生在更新數線前預測下一次的中點，再用自動播放回顧過程。
 
-🔗 **Demo 網站**  
-👉 [https://and910805.github.io/guess-number-game/](https://and910805.github.io/guess-number-game/)
+可選上限為 100、1,000 與 10,000。本儲存庫的開發分支是 `mainer`。
 
----
+## 本機開發
 
-## ✨ 功能特色
-- 🎲 **亂猜模式**：輸入隨機數字，體驗效率差異。  
-- ⚡ **二分法模式**：逐步顯示搜尋過程，可手動「下一步」或自動播放。  
-- 📊 **範圍切換**：支援 `1–100`、`1–1000`、`1–10000`。  
-- 🖼️ **簽名 / Logo**：可自訂個人簽名或 Logo 顯示。  
-- 🎨 **美觀 UI**：使用 TailwindCSS 強化介面。  
+使用 Node.js 和 npm，在儲存庫根目錄執行以下指令。
 
----
-
-## 🧭 分支說明
-- `main`：主要程式碼分支（React + Vite + Tailwind 專案）。  
-- `gh-pages`：由 `npm run deploy` 自動生成，存放打包後的靜態網站，供 GitHub Pages 使用。  
-- `mainer`：舊的初始化分支（建議改用 `main`，或可刪除以保持乾淨）。  
-
----
-
-## 結構
-- `RandomGuessGame.tsx`：學生自行輸入數字，體驗亂猜次數多。
-- `BinarySearchDemo.tsx`：自動逐步二分搜尋，附**數線動畫**與步驟紀錄。
-- `NumberLine.tsx`：可重用的數線元件（顯示 left/right 與 mid 標記）。
-
-## 可調參數
-- 目前範圍固定 `1–100`，可在 `NumberLine` 與元件內自行調整。
-- 動畫節奏：`BinarySearchDemo.tsx` 中 `setTimeout(..., 800)` 控制每步間隔。
-
-## 🚀 開發與啟動
-
-### 環境需求
-- Node.js 18+
-- npm 9+ 或 pnpm/yarn
-
-### 安裝
-```bash
-# 安裝依賴
-npm install
-```
-
-### 開發模式
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-預設網址：[http://localhost:5173](http://localhost:5173)
+開啟 Vite 在終端機列出的網址。執行 `npm run build` 可產生 `dist/`，再以 `npm run preview` 檢查建置結果。維護者要發佈時才使用 `npm run deploy`，這個指令會把已建置的 `dist/` 推到 `gh-pages` 分支。
 
-### 打包
+## 程式導覽
 
-```bash
-npm run build
-```
+| 檔案 | 用途 |
+| --- | --- |
+| [App.tsx](src/App.tsx) | 切換數字範圍與遊戲畫面 |
+| [RandomGuessGame.tsx](src/components/RandomGuessGame.tsx) | 處理玩家的猜測 |
+| [BinarySearchDemo.tsx](src/components/BinarySearchDemo.tsx) | 計算搜尋步驟與播放進度 |
+| [NumberLine.tsx](src/components/NumberLine.tsx) | 在數線上標示左右界與中點 |
 
-### 本地預覽
+React · TypeScript · Vite · Tailwind CSS
 
-```bash
-npm run preview
-```
-
----
-
-## 🌐 部署到 GitHub Pages
-
-此專案已內建 `gh-pages` 套件，執行以下指令即可自動部署：
-
-```bash
-npm run deploy
-```
-
-這會將 `dist/` 推送到 `gh-pages` 分支，並可透過 GitHub Pages 開啟。
-
----
-
-## 📂 專案結構
-
-```
-guess-number-game/
-├── public/             # 靜態檔案 (logo, 簽名圖)
-├── src/
-│   ├── components/     # 遊戲元件
-│   │   ├── RandomGuessGame.tsx
-│   │   └── BinarySearchDemo.tsx
-│   ├── App.tsx
-│   └── main.tsx
-├── package.json
-├── vite.config.ts
-└── tailwind.config.js
-```
-
-
-
-## 📝 License
+## 授權
 
 MIT © 2025 [Kuanlin](https://github.com/and910805)
-
